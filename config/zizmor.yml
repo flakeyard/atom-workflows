@@ -94,6 +94,9 @@ rules:
   # pull_request_target.
   dangerous-triggers:
     disable: false
+  # Checkouts of untrusted code in privileged workflows.
+  dangerous-checkout:
+    disable: false
   # Conditions on bot actors that others can spoof.
   bot-conditions:
     disable: false
