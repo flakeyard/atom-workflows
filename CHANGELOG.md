@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/flakeyard/atom-workflows/compare/v0.1.5...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* expose tool config paths for FY-0044 ([#64](https://github.com/flakeyard/atom-workflows/issues/64)) ([a9455dc](https://github.com/flakeyard/atom-workflows/commit/a9455dc97b96b72a51aeca87ea83265b5ae1a2cc))
+
 ## [0.1.5](https://github.com/flakeyard/atom-workflows/compare/v0.1.4...v0.1.5) (2026-12-02)
 
 
