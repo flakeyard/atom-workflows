@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/flakeyard/atom-workflows/compare/v0.1.4...v0.1.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* switch nixpkgs to nixos-26.11 and update zizmor config ([#60](https://github.com/flakeyard/atom-workflows/issues/60)) ([368baa2](https://github.com/flakeyard/atom-workflows/commit/368baa25affee8cfaeab59171acfa440207bbc19))
+
 ## [0.1.4](https://github.com/flakeyard/atom-workflows/compare/v0.1.3...v0.1.4) (2026-11-19)
 
 
