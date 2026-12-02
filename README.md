@@ -155,7 +155,9 @@ pre-commit selects the files in the check as the installed hook does.
     ```
 
   - `devShells.flakeyard-workflows`: actionlint, zizmor and shellcheck, which
-    atom-workspace joins into `devShells.default`.
+    atom-workspace joins into `devShells.default`, with
+    `passthru.flakeyard.toolConfigs` listing the configuration paths of
+    actionlint and zizmor ([FY-0044][fy-0044]).
 
 Supported systems are `x86_64-linux` and `aarch64-linux`.
 
@@ -176,9 +178,10 @@ public API is the input `git-hooks`, `flakeModules.default`, the hooks
 that passed before (the default configurations, the flags and the `files` of the
 hooks), the files it reads, the option `workflows.zizmor.persona`, the app
 `workflows-online` with `GH_TOKEN` and `GITHUB_ACTIONS`, the outputs
-`checks.workflows` and `devShells.flakeyard-workflows`, the supported systems
-and the oldest supported upstream revisions. Versions of actionlint and zizmor
-come from the project's nixpkgs and are not part of it.
+`checks.workflows` and `devShells.flakeyard-workflows` (including
+`passthru.flakeyard.toolConfigs`), the supported systems and the oldest
+supported upstream revisions. Versions of actionlint and zizmor come from the
+project's nixpkgs and are not part of it.
 
 The last minor release before a major one contains `nix/next-major.nix`; while
 it exists, the check and the shell warn at evaluation that the next major
@@ -220,6 +223,10 @@ imports the atom as consumers do, with [atom-data-formats][atom-data-formats],
   check;
 - `test-configs`: the project's files replace the defaults in the hooks and in
   the check, and two files of actionlint fail evaluation;
+- `test-tool-configs`:
+  `devShells.flakeyard-workflows.passthru.flakeyard.toolConfigs` exposes the
+  configuration paths of actionlint and zizmor and integrates with
+  `workspace.forbidToolConfigs` of atom-workspace;
 - `test-ignores`: actionlint still reports each message the atom ignores;
 - `test-follows`: the error for a missing `follows`;
 - `test-next-major`: the warning of the next major version;
@@ -273,6 +280,8 @@ not released yet ([FY-0038][fy-0038]).
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0012-develop-in-container.md
 [fy-0042]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0042-set-up-the-dev-container-with-one-command-and-keep-worktrees-inside-it.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md
 [fy-0016]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0016-pin-form.md
 [fy-0017]:
