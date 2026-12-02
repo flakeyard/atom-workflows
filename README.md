@@ -25,7 +25,7 @@ repositories use it, in the form of [FY-0016][fy-0016]:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?ref=nixos-26.05&rev=<commit>&shallow=1";
+    nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?ref=nixos-26.11&rev=<commit>&shallow=1";
     flake-parts = {
       url = "git+https://github.com/hercules-ci/flake-parts?ref=main&rev=<commit>&shallow=1";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -163,9 +163,9 @@ Supported systems are `x86_64-linux` and `aarch64-linux`.
 
 The oldest supported revisions are those the tests run with: git-hooks.nix
 `204b6977e00caac19e2313015a598543ca7be150`, flake-parts
-`ea2630b7470978622c7689a1ff75d2b389175399` and nixpkgs `nixos-26.05` at
-`ac588ef1c914865dad517b337ea0eb9694a4021c`, with actionlint 1.7.12 and zizmor
-1.32.0. An older zizmor rejects audits that
+`ea2630b7470978622c7689a1ff75d2b389175399` and nixpkgs `nixos-26.11` at
+`3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b`, with actionlint 1.7.12 and zizmor
+1.33.1. An older zizmor rejects audits that
 [`config/zizmor.yml`](config/zizmor.yml) lists.
 
 ## Public API
